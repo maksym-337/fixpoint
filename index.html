@@ -1,0 +1,103 @@
+
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FixPoint — Serwis i naprawa</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <a href="#" class="logo">FIX<span>POINT</span></a>
+    <a href="#contact" class="header-btn">Zamów usługę</a>
+</header>
+
+<main>
+    <section class="hero">
+        <div class="hero-content">
+            <div class="tag">PROFESJONALNY SERWIS</div>
+            <h1>Twój problem.<br><span>Nasze rozwiązanie.</span></h1>
+            <p>
+                Szybka i profesjonalna obsługa.
+                Wyślij zgłoszenie, a my skontaktujemy się z Tobą.
+            </p>
+            <a href="#contact" class="main-btn">Wyślij zgłoszenie →</a>
+        </div>
+
+        <div class="hero-card">
+            <div class="card-icon">✦</div>
+            <h3>Prosto. Szybko. Wygodnie.</h3>
+            <p>Wypełnij formularz i zostaw resztę nam.</p>
+            <div class="card-line"></div>
+            <div class="card-stat">
+                <span>01</span> Zgłoszenie online
+            </div>
+            <div class="card-stat">
+                <span>02</span> Analiza zgłoszenia
+            </div>
+            <div class="card-stat">
+                <span>03</span> Kontakt z klientem
+            </div>
+        </div>
+    </section>
+
+    <section class="contact" id="contact">
+        <div class="section-heading">
+            <div class="tag">FORMULARZ KONTAKTOWY</div>
+            <h2>Opowiedz nam,<br>czego potrzebujesz.</h2>
+            <p>Wypełnij formularz. Odpowiemy na Twoje zgłoszenie.</p>
+        </div>
+
+        <form id="requestForm">
+            <div class="form-grid">
+                <div class="field">
+                    <label for="name">Imię i nazwisko</label>
+                    <input id="name" name="name" type="text"
+                        placeholder="Jan Kowalski" required>
+                </div>
+
+                <div class="field">
+                    <label for="email">Adres e-mail</label>
+                    <input id="email" name="email" type="email"
+                        placeholder="jan@email.com" required>
+                </div>
+
+                <div class="field">
+                    <label for="phone">Numer telefonu</label>
+                    <input id="phone" name="phone" type="tel"
+                        placeholder="+48 000 000 000">
+                </div>
+
+                <div class="field">
+                    <label for="service">Rodzaj usługi</label>
+                    <input id="service" name="service" type="text"
+                        placeholder="Jakiej usługi potrzebujesz?" required>
+                </div>
+
+                <div class="field full">
+                    <label for="budget">Twój budżet (PLN)</label>
+                    <input id="budget" name="budget" type="number"
+                        min="1" placeholder="np. 1000" required>
+                </div>
+            </div>
+
+            <button type="submit" class="submit-btn">
+                Wyślij zgłoszenie →
+            </button>
+
+            <p id="formMessage" class="form-message"></p>
+            <p class="privacy">Twoje dane wykorzystamy wyłącznie do obsługi zgłoszenia.</p>
+        </form>
+    </section>
+</main>
+
+<footer>
+    <a href="#" class="logo">FIX<span>POINT</span></a>
+    <p>© 2026 FixPoint. Wszystkie prawa zastrzeżone.</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
