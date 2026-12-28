@@ -2,7 +2,9 @@
 const form = document.getElementById("requestForm");
 const message = document.getElementById("formMessage");
 
-form.addEventListener("submit", function(event) {
+const WEBHOOK_URL = "https://lane-drive-slot-cal.trycloudflare.com/webhook/f641bddc-8d5a-44e6-b72f-825d66bb672a";
+
+form.addEventListener("submit", async function(event) {
     event.preventDefault();
 
     const data = {
@@ -13,12 +15,29 @@ form.addEventListener("submit", function(event) {
         budget: Number(form.budget.value)
     };
 
-    console.log("Заявка:", data);
+    message.textContent = "Wysyłanie zgłoszenia...";
+    message.style.color = "#ffffff";
 
-    message.textContent =
-        "Formularz działa! Integracja z systemem zgłoszeń zostanie podłączona wkrótce.";
+    try {
+        const response = await fetch(WEBHOOK_URL, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(data)
+        });
 
-    message.style.color = "#65b98a";
+        if (!response.ok) {
+            throw new Error("Błąd serwera");
+        }
 
-    form.reset();
+        message.textContent = "Zgłoszenie zostało wysłane!";
+        message.style.color = "#65b98a";
+        form.reset();
+
+    } catch (error) {
+        message.textContent = "Nie udało się wysłać zgłoszenia. Spróbuj ponownie.";
+        message.style.color = "#ff6464";
+        console.error(error);
+    }
 });
