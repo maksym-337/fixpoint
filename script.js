@@ -8,11 +8,11 @@ form.addEventListener("submit", async function(event) {
     event.preventDefault();
 
     const data = {
-        name: form.name.value.trim(),
-        email: form.email.value.trim(),
-        phone: form.phone.value.trim(),
-        service: form.service.value.trim(),
-        budget: Number(form.budget.value)
+        name: form.elements["name"].value.trim(),
+        email: form.elements["email"].value.trim(),
+        phone: form.elements["phone"].value.trim(),
+        service: form.elements["service"].value.trim(),
+        budget: Number(form.elements["budget"].value)
     };
 
     message.textContent = "Wysyłanie zgłoszenia...";
@@ -28,7 +28,7 @@ form.addEventListener("submit", async function(event) {
         });
 
         if (!response.ok) {
-            throw new Error("Błąd serwera");
+            throw new Error("Błąd serwera: " + response.status);
         }
 
         message.textContent = "Zgłoszenie zostało wysłane!";
