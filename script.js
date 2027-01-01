@@ -2,7 +2,7 @@
 const form = document.getElementById("requestForm");
 const message = document.getElementById("formMessage");
 
-const WEBHOOK_URL = "https://lane-drive-slot-cal.trycloudflare.com/webhook/f641bddc-8d5a-44e6-b72f-825d66bb672a";
+const WEBHOOK_URL = "https://transformation-publicly-abraham-fill.trycloudflare.com/webhook/f641bddc-8d5a-44e6-b72f-825d66bb672a";
 
 form.addEventListener("submit", async function(event) {
     event.preventDefault();
